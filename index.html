@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A clean and simple Contact Book built with HTML, CSS and JavaScript." />
+  <title>Contact Book | Manage your contacts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="nav-inner">
+      <a class="brand" href="#" aria-label="Contact Book home"><span class="brand-icon">▣</span><span>Contact Book</span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" id="allNav">All contacts</button>
+        <button class="nav-link" id="favNav">Favourites</button>
+      </nav>
+      <button class="btn btn-light add-top" id="addTop"><span class="plus">＋</span> Add contact</button>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <section class="stats-panel" aria-label="Contact statistics">
+      <div class="stat-box"><strong id="totalCount">0</strong><span>Total contacts</span></div>
+      <div class="stat-box favourite-stat"><strong id="favCount">0</strong><span>Favourites</span></div>
+      <div class="category-stats">
+        <h2>Contacts by category</h2>
+        <div class="category-bar" id="categoryBar"><span class="empty-bar"></span></div>
+        <div class="legend">
+          <span><i class="dot family"></i>Family <b id="familyCount">0</b></span>
+          <span><i class="dot friends"></i>Friends <b id="friendsCount">0</b></span>
+          <span><i class="dot work"></i>Work <b id="workCount">0</b></span>
+          <span><i class="dot others"></i>Others <b id="othersCount">0</b></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <label class="search-box"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="Search by name, phone or email" autocomplete="off" /><button id="clearSearch" class="clear-search" aria-label="Clear search" hidden>×</button></label>
+      <div class="filter-list" aria-label="Filter contacts by category">
+        <button class="filter-chip selected" data-category="All">All</button>
+        <button class="filter-chip" data-category="Family">Family</button>
+        <button class="filter-chip" data-category="Friends">Friends</button>
+        <button class="filter-chip" data-category="Work">Work</button>
+        <button class="filter-chip" data-category="Others">Others</button>
+      </div>
+    </section>
+
+    <section class="contacts-section">
+      <div class="section-heading"><h1 id="listHeading">All contacts</h1><span id="resultCount"></span></div>
+      <div id="contactGrid" class="contact-grid"></div>
+      <div id="emptyState" class="empty-state">
+        <div class="empty-icon">▣</div>
+        <h2 id="emptyTitle">Your contact book is empty</h2>
+        <p id="emptyText">Add your first contact to get started.</p>
+        <button class="btn btn-primary" id="emptyAdd">Add contact</button>
+      </div>
+    </section>
+    <footer class="footer">Made with <span>♥</span> using HTML, CSS &amp; JavaScript</footer>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header"><h2 id="modalTitle">Add contact</h2><button class="icon-button" id="closeModal" aria-label="Close">×</button></div>
+      <div class="form-alert" id="formAlert" role="alert" hidden>Please correct the highlighted fields.</div>
+      <form id="contactForm" novalidate>
+        <input type="hidden" id="contactId" />
+        <div class="form-group"><label for="fullName">Full name <em>*</em></label><input id="fullName" type="text" placeholder="Enter full name" maxlength="60" /><small class="error" id="nameError"></small></div>
+        <div class="form-group"><label for="mobile">Mobile number <em>*</em></label><input id="mobile" type="tel" inputmode="numeric" placeholder="10-digit mobile number" maxlength="10" /><small class="error" id="mobileError"></small></div>
+        <div class="form-group"><label for="email">Email address</label><input id="email" type="email" placeholder="name@example.com" maxlength="100" /><small class="error" id="emailError"></small></div>
+        <div class="form-group"><label for="address">Address</label><textarea id="address" rows="2" placeholder="Enter address (optional)" maxlength="180"></textarea></div>
+        <div class="form-group"><label for="category">Category <em>*</em></label><select id="category"><option>Family</option><option>Friends</option><option>Work</option><option>Others</option></select></div>
+        <div class="modal-actions"><button type="button" class="btn btn-outline" id="cancelModal">Cancel</button><button type="submit" class="btn btn-primary" id="saveButton">Save contact</button></div>
+      </form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
